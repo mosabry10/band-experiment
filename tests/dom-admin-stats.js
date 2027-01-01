@@ -7,7 +7,7 @@ const { JSDOM } = require("jsdom");
 const root = path.join(__dirname, "..");
 const rawAdminHtml = fs.readFileSync(path.join(root, "admin.html"), "utf8");
 const adminHtml = rawAdminHtml.replace(/<script[^>]*><\/script>/g, "");
-assert.ok(rawAdminHtml.includes('admin.js?v=20270101-admin1') && fs.readFileSync(path.join(root,'admin/core.js'),'utf8').includes('admin-i18n.js?v=20270101-admin1') && !rawAdminHtml.includes('admin-i18n.js'), "bilingual scripts bypass stale cache");
+assert.ok(rawAdminHtml.includes('admin.js?v=20270101-admin2') && fs.readFileSync(path.join(root,'admin/core.js'),'utf8').includes('admin-i18n.js?v=20270101-admin2') && !rawAdminHtml.includes('admin-i18n.js'), "bilingual scripts bypass stale cache");
 const adminJs = require("./admin-app-source").read(root);
 assert.ok(adminJs.includes("saveAllSubscriptionSettings(false)") && adminJs.includes("saveAllSubscriptionSettings(true)") && adminJs.includes("حالة تفعيل حدود الباقات لم تتغير") && adminJs.includes("band_admin_set_subscriptions_enabled") && adminJs.includes("subscriptions_enabled_not_saved") && adminJs.includes("enabledResult.data!==true") && require("./admin-app-source").readTemplates(root).includes("admin-check-row") && adminJs.includes("تعذر تحديث عرض اللوحة بعد الحفظ") && adminJs.includes("button.disabled=false") && !adminJs.includes("تفعيل حدود الاشتراكات قد يمنع"), "subscription settings save verifies enabled state");
 assert.ok(adminJs.includes("subscriptionRequestAmount") && adminJs.includes("data-subscription-review-confirm") && adminJs.includes("subscription_review_not_saved") && !adminJs.includes('confirm(tr("رفض طلب الاشتراك؟"))'), "payment review uses in-app confirmation and corrected amount fallback");
@@ -279,7 +279,7 @@ async function login(dom, email) {
   assert.strictEqual(a.$("usersSearch").placeholder, "Search by email", "English search placeholder");
   assert.ok(a.d.body.textContent.includes("All users") && a.d.body.textContent.includes("Active today"), "English user filters");
   assert.ok(a.d.body.textContent.includes("User alerts") && a.d.body.textContent.includes("Program status") && a.d.body.textContent.includes("Tool usage"), "English admin sections");
-  assert.ok(a.d.body.textContent.includes("Plans and limits") && a.d.body.textContent.includes("User support") && a.d.body.textContent.includes("Maintenance mode") && a.d.body.textContent.includes("Subscriptions and payment requests"), "English admin forms");
+  assert.ok(a.d.body.textContent.includes("Plans") && a.d.body.textContent.includes("User support") && a.d.body.textContent.includes("Maintenance mode") && a.d.body.textContent.includes("Payment and subscription settings"), "English admin forms");
   assert.ok(a.d.body.textContent.includes("Overview") && a.d.body.textContent.includes("Features") && a.d.body.textContent.includes("Signup source codes and links") && a.d.body.textContent.includes("Backups and trash"), "English quick controls and backups");
   assert.ok(a.d.querySelector('[data-admin-tab-btn="promos"]').textContent.includes("Offers and codes") && !a.d.querySelector('[data-admin-tab-btn="codes"]'), "merged offers/codes tab in English mode");
   assert.ok(a.d.body.textContent.includes("All accounts registered in Band"), "English section and card explanations");
